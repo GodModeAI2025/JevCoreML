@@ -1,38 +1,54 @@
 JevCoreML
 Copyright 2026 Mark Zimmermann
 
-Für den eigenen Code gilt die MIT-Lizenz, siehe LICENSE.
+Privates Forschungs- und Schulungsprojekt. Für den eigenen Code gilt die MIT-Lizenz
+in LICENSE. Für Modelle und Tokenizer gelten die jeweiligen Bedingungen der Urheber.
+Die Dokumentation in jedem ZIP deckt die ganze Sammlung ab. Maßgeblich sind jeweils
+die enthaltenen Dateien. Details und geprüfte Quellen stehen in LICENSES/README.md.
 
-Die Core-ML-Modelle in den Releases sind Umwandlungen fremder Gewichte. Sie werden unter den
-Lizenzen der Originale weitergegeben.
+JevCoreML.mlpackage und die drei Kev06B-Pakete
+  kev-0.6b, Jared Palmer, Apache License 2.0
+  https://huggingface.co/jaredpalmer/kev-0.6b
+  Copyright 2026 Jared Palmer
+  Basismodell Qwen3-0.6B-Base, Qwen Team, Apache License 2.0
+  https://huggingface.co/Qwen/Qwen3-0.6B-Base
+  Copyright 2024 Alibaba Cloud
 
-kev-0.6b
-  Jared Palmer, https://huggingface.co/jaredpalmer/kev-0.6b
-  Code: https://github.com/jaredpalmer/kev
-  Lizenz: Apache License 2.0
-  Aufgesetzt auf Qwen3-0.6B-Base, Qwen Team, https://huggingface.co/Qwen/Qwen3-0.6B-Base,
-  Apache License 2.0
+Laya-EN, Laya-TD und Laya-ML
+  laya, ConvAI Innovations, Apache License 2.0
+  https://huggingface.co/convaiinnovations/laya
+  EN und TD basieren auf ModernBERT-large, Answer.AI und LightOn, Apache License 2.0
+  https://huggingface.co/answerdotai/ModernBERT-large
+  Copyright 2022 MosaicML Examples authors
+  ML basiert auf mmBERT-base, JHU CLSP, MIT License
+  https://huggingface.co/jhu-clsp/mmBERT-base
+  Copyright (c) 2026 JHU-CLSP
 
-laya
-  ConvAI Innovations, https://huggingface.co/convaiinnovations/laya
-  Code: https://github.com/NandhaKishorM/laya
-  Lizenz: Apache License 2.0
-  Encoder: ModernBERT-large, Answer.AI, https://huggingface.co/answerdotai/ModernBERT-large,
-  Apache License 2.0; mmBERT-base, JHU CLSP, https://huggingface.co/jhu-clsp/mmBERT-base,
-  MIT License
+tokenizers.zip
+  tokenizer.json stammt aus kev-0.6b (Qwen3).
+  laya-tokenizer-english.json stammt aus laya (ModernBERT, modifizierter OLMo-Tokenizer).
+  laya-tokenizer-multilingual.json stammt aus laya (mmBERT, Gemma-2-Tokenizer).
+  Für die enthaltenen Gemma-Bestandteile gelten die Gemma Terms of Use einschließlich
+  der verbindlichen Nutzungsbeschränkungen in Abschnitt 3.2 und der Gemma Prohibited
+  Use Policy. Bei Weitergabe Abschnitt 3.1 beachten und die Bedingungen weitergeben.
+  Siehe LICENSES/Gemma/terms.md, LICENSES/Gemma/prohibited-use.md und LICENSES/Gemma/Notice.
+
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
 
 Was an den Modellen geändert wurde
 
   Die Gewichte sind nicht nachtrainiert. Geändert ist die Form, in der sie gerechnet werden:
   - Umwandlung nach Core ML (ML Program), Rechengenauigkeit fp16, Normalisierungen in fp32.
-  - kev: LoRA-Adapter in die Gewichte eingerechnet; mehrere Fragen je Durchlauf mit
-    block-kausaler Maske im Graphen; sechs aufgezählte Eingabelängen in einem Paket.
-    Dieses Paket heißt hier JevCoreML.mlpackage. Der Name ist der des Projekts; die Gewichte
+  - kev: LoRA-Adapter in die Gewichte eingerechnet, mehrere Fragen je Durchlauf mit
+    block-kausaler Maske im Graphen, sechs aufgezählte Eingabelängen im gemeinsamen Paket.
+    Dieses Paket heißt hier JevCoreML.mlpackage. Der Name ist der des Projekts. Die Gewichte
     darin sind kev-0.6b von Jared Palmer auf Qwen3-0.6B-Base, unverändert bis auf die
     Rechenform. Das steht auch in den Metadaten des Pakets (jev.name, jev.based_on).
   - laya: Aufmerksamkeitsmaske mit endlichem Wert statt -inf und offener Diagonale, damit fp16
-    kein NaN liefert; Rotary-Tabellen in fp32 vorgerechnet; mehrere Eingabelängen je Paket;
+    kein NaN liefert, Rotary-Tabellen in fp32 vorgerechnet, mehrere Eingabelängen je Paket,
     Handlungskopf und Bewerter im selben Graphen.
-  Die Tokenizer-Dateien sind unverändert aus den Originalen übernommen.
+  - Ältere kev-Pakete verwenden je eine feste Eingabelänge (256, 512 und 1024).
+  - Die drei Tokenizer sind bytegleich mit den in LICENSES/README.md dokumentierten Quelldateien.
+    Die beiden laya-Dateien tragen zur Unterscheidung neue Dateinamen.
 
 Die Umwandlung ist mit Exporter/ und scripts/reproduce.sh nachvollziehbar.

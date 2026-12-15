@@ -413,23 +413,26 @@ curl -s localhost:8008/v1/systemone -d <span class="s">'{
       <p class="sub">
         Jedes Paket nimmt mehrere Eingabelängen an, und eine Anfrage läuft in der kürzesten, in
         die sie passt. So rechnet auch laya im Original. Die Pakete liegen als ZIP im
-        <a href="https://github.com/GodModeAI2025/JevCoreML/releases/tag/models-v2">Release models-v2</a>,
-        jede Zeile unten hat ihren Download; <code>scripts/fetch-models.sh</code> holt und prüft
-        sie in einem Schritt.
+        <a href="https://github.com/GodModeAI2025/JevCoreML/releases/tag/models-v3">Release models-v3</a>,
+        jeweils mit Lizenztexten im Ordner <code>JevCoreML-Licenses/</code>.
+        <code>scripts/fetch-models.sh</code> lädt die Pakete und prüft ihre Prüfsummen.
+        Für Gemma-Bestandteile im mehrsprachigen Tokenizer gelten die
+        <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/LICENSES/Gemma/terms.md">Gemma-Bedingungen</a>
+        einschließlich der <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/LICENSES/Gemma/prohibited-use.md">Nutzungsbeschränkungen</a>.
       </p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Paket</th><th>Wofür</th><th class="num">Längen</th><th class="num">Fragen</th><th class="num">Optionen</th><th class="num">Größe</th><th>Download</th></tr></thead>
           <tbody>
-            <tr><td class="mono"><strong>JevCoreML</strong></td><td><strong>ein Paket für alle Anwendungsfälle</strong>, Gewichte kev-0.6b</td><td class="num">128–3072</td><td class="num">8</td><td class="num">256</td><td class="num">1,1 GiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/JevCoreML.mlpackage.zip">ZIP, 1,05 GB</a></td></tr>
-            <tr><td class="mono">Laya-EN-L512-K512-fp16</td><td>englischer Text</td><td class="num">128–512</td><td class="num">1</td><td class="num">512</td><td class="num">805 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/Laya-EN-L512-K512-fp16.mlpackage.zip">ZIP, 778 MB</a></td></tr>
-            <tr><td class="mono">Laya-ML-L1024-K1024-fp16</td><td>alle anderen Sprachen</td><td class="num">128–1024</td><td class="num">1</td><td class="num">1024</td><td class="num">615 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/Laya-ML-L1024-K1024-fp16.mlpackage.zip">ZIP, 594 MB</a></td></tr>
-            <tr><td class="mono">Laya-TD-L1024-K1024-fp16</td><td>vier feste Abläufe, auf Wunsch</td><td class="num">128–1024</td><td class="num">1</td><td class="num">1024</td><td class="num">805 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/Laya-TD-L1024-K1024-fp16.mlpackage.zip">ZIP, 778 MB</a></td></tr>
-            <tr><td class="mono">tokenizers.zip</td><td>die drei Tokenizer, gehören zu jedem Paket dazu</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">8 MB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/tokenizers.zip">ZIP, 8 MB</a></td></tr>
+            <tr><td class="mono"><strong>JevCoreML</strong></td><td><strong>ein Paket für alle Anwendungsfälle</strong>, Gewichte kev-0.6b</td><td class="num">128–3072</td><td class="num">8</td><td class="num">256</td><td class="num">1,1 GiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/JevCoreML.mlpackage.zip">ZIP, 1,05 GB</a></td></tr>
+            <tr><td class="mono">Laya-EN-L512-K512-fp16</td><td>englischer Text</td><td class="num">128–512</td><td class="num">1</td><td class="num">512</td><td class="num">805 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/Laya-EN-L512-K512-fp16.mlpackage.zip">ZIP, 778 MB</a></td></tr>
+            <tr><td class="mono">Laya-ML-L1024-K1024-fp16</td><td>alle anderen Sprachen</td><td class="num">128–1024</td><td class="num">1</td><td class="num">1024</td><td class="num">615 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/Laya-ML-L1024-K1024-fp16.mlpackage.zip">ZIP, 594 MB</a></td></tr>
+            <tr><td class="mono">Laya-TD-L1024-K1024-fp16</td><td>vier feste Abläufe, auf Wunsch</td><td class="num">128–1024</td><td class="num">1</td><td class="num">1024</td><td class="num">805 MiB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/Laya-TD-L1024-K1024-fp16.mlpackage.zip">ZIP, 778 MB</a></td></tr>
+            <tr><td class="mono">tokenizers.zip</td><td>die drei Tokenizer, gehören zu jedem Paket dazu</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">8 MB</td><td style="white-space:nowrap"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/tokenizers.zip">ZIP, 8 MB</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">Prüfsummen: <a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/SHA256SUMS">SHA256SUMS</a>. Entpackt liegt jedes Paket als <code>.mlpackage</code> vor, das Xcode beim Bauen übersetzt.</p>
+      <p class="note"><a href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/SHA256SUMS">SHA-256-Prüfsummen</a> · <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/LICENSES/README.md">Lizenzübersicht und Quellen</a>. Entpackt liegt jedes Paket als <code>.mlpackage</code> vor, das Xcode beim Bauen übersetzt.</p>
 
       <h3 id="jevcoreml-paket" style="margin-top:44px">JevCoreML: ein Paket für alles</h3>
       <p class="sub">
@@ -466,8 +469,8 @@ curl -s localhost:8008/v1/systemone -d <span class="s">'{
         </div>
       </div>
       <div class="cta" style="margin-top:20px">
-        <a class="btn primary" href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/JevCoreML.mlpackage.zip">JevCoreML.mlpackage.zip laden, 1,05 GB</a>
-        <a class="btn" href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v2/tokenizers.zip">tokenizers.zip dazu, 8 MB</a>
+        <a class="btn primary" href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/JevCoreML.mlpackage.zip">JevCoreML.mlpackage.zip laden, 1,05 GB</a>
+        <a class="btn" href="https://github.com/GodModeAI2025/JevCoreML/releases/download/models-v3/tokenizers.zip">tokenizers.zip dazu, 8 MB</a>
         <a class="btn" href="https://github.com/GodModeAI2025/JevCoreML/blob/main/Benchmarks/fanout-parity-JevCoreML.json">Messwerte je Länge</a>
       </div>
       <p class="note">
@@ -505,13 +508,16 @@ curl -s localhost:8008/v1/systemone -d <span class="s">'{
 
 <footer>
   <div class="wrap">
-    <div><strong>JevCoreML</strong> · MIT für eigenen Code · <a href="https://github.com/GodModeAI2025/JevCoreML"> · <a href="https://godmodeai2025.github.io/MarkZimmermann/">Impressum</a>Quellcode</a></div>
+    <div><strong>JevCoreML</strong> · Privates Forschungs- und Schulungsprojekt ·
+      <a href="https://github.com/GodModeAI2025/JevCoreML">Quellcode</a> ·
+      <a href="https://godmodeai2025.github.io/MarkZimmermann/">Impressum</a></div>
     <div>
-      Die Modelle sind Umwandlungen von
-      <a href="https://huggingface.co/jaredpalmer/kev-0.6b">kev-0.6b</a> (Jared Palmer, auf Qwen3-0.6B-Base) und
-      <a href="https://huggingface.co/convaiinnovations/laya">laya</a> (ConvAI Innovations, auf ModernBERT und mmBERT)
-      und stehen unter deren Lizenzen, Apache 2.0 und MIT. Einzelheiten in
-      <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/NOTICE">NOTICE</a>.
+      Für den eigenen Code gilt die <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/LICENSE">MIT-Lizenz</a>.
+      Die Modelle basieren auf <a href="https://huggingface.co/jaredpalmer/kev-0.6b">kev-0.6b</a>,
+      Qwen3, <a href="https://huggingface.co/convaiinnovations/laya">laya</a> und ModernBERT
+      (Apache 2.0) sowie mmBERT (MIT). Für Gemma-Material im mehrsprachigen Tokenizer gelten
+      zusätzliche Bedingungen. <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/LICENSES/README.md">Lizenztexte</a> ·
+      <a href="https://github.com/GodModeAI2025/JevCoreML/blob/main/NOTICE">Änderungshinweise</a>
     </div>
   </div>
 </footer>

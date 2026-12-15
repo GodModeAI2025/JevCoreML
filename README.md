@@ -42,6 +42,11 @@ Mehrfragenlauf bis 0,034; laya weicht bis 0,04 ab. Auf einem echten iPhone ist
 nichts gemessen, und die 1,1 GB von JevCoreML sind dort ein anderes Kaliber als die 0,6 bis
 0,8 GB je laya-Checkpoint.
 
+Die [Modellpakete aus models-v3](https://github.com/GodModeAI2025/JevCoreML/releases/tag/models-v3)
+enthalten die vollständigen Lizenzhinweise. Das Skript lädt auch die drei Tokenizer.
+Für das Gemma-Material im mehrsprachigen Tokenizer gelten
+[zusätzliche Bedingungen](LICENSES/README.md#bedingungen-für-gemma-bestandteile).
+
 ```bash
 git clone https://github.com/GodModeAI2025/JevCoreML.git
 cd JevCoreML
@@ -170,7 +175,7 @@ Demo-Anfrage 7,5 ms und über kevs Suite 19 ms im Median:
 | Median | 7,2 ms | 10,9 ms | 19,7 ms | 73 ms | 151 ms | 269 ms |
 
 Bei 512 Token sind die Logits auf der GPU bitgleich mit dem bisherigen festen Export `Kev06B-Q4-fp16`. Die
-drei getrennten Zuschnitte aus dem Release `models-v1` (`Kev06B-Q4`, `Kev06B-L256-Q4`,
+drei getrennten Zuschnitte aus dem ersten Release (`Kev06B-Q4`, `Kev06B-L256-Q4`,
 `Kev06B-L1024-Q4K96`) laufen weiter und liefern dieselben Zahlen.
 
 **Zur Benennung.** Das Projekt und sein Entscheidungspaket heißen JevCoreML, weil sie die Fähigkeiten
@@ -229,7 +234,9 @@ scripts/                  Modelle laden, packen, selbst bauen
 ```
 
 ```bash
-swift test                  # 104 Tests; die Pool-Tests brauchen zusätzlich die drei Zuschnitte aus models-v1
+# Für die Pool-Tests zusätzlich die drei älteren Zuschnitte aus models-v3 laden.
+JEV_WANT="Kev06B-Q4-fp16 Kev06B-L256-Q4-fp16 Kev06B-L1024-Q4K96-fp16" scripts/fetch-models.sh
+swift test
 ```
 
 ## Selbst bauen
@@ -242,7 +249,21 @@ fertige Pakete für ein Release.
 
 ## Lizenz
 
-Privates Forschungs- und Schulungsprojekt. Für den eigenen Code gilt die [MIT-Lizenz](LICENSE). Die Modelle sind Umwandlungen der Gewichte von
-kev-0.6b (Jared Palmer, Apache 2.0, auf Qwen3-0.6B-Base) und laya (ConvAI Innovations,
-Apache 2.0, auf ModernBERT und mmBERT) und stehen unter deren Lizenzen. Herkunft und Änderungen
-im Einzelnen: [NOTICE](NOTICE).
+JevCoreML ist ein privates Forschungs- und Schulungsprojekt. Der eigene Code steht unter der
+[MIT-Lizenz](LICENSE). Modelle und Tokenizer haben eigene Lizenzbedingungen.
+
+| Dateien | Herkunft und Lizenz |
+|---|---|
+| JevCoreML, die drei Kev06B-Pakete und `tokenizer.json` | [kev-0.6b](LICENSES/Apache-kev.txt) und [Qwen3-0.6B-Base](LICENSES/Apache-Qwen3.txt) unter Apache 2.0 |
+| Laya-EN, Laya-TD und der englische Tokenizer | [laya](LICENSES/Apache-laya.txt) und [ModernBERT-large](LICENSES/Apache-ModernBERT.txt) unter Apache 2.0 |
+| Laya-ML | [laya unter Apache 2.0](LICENSES/Apache-laya.txt) und [mmBERT-base unter MIT](LICENSES/MIT-mmBERT.txt) |
+| `laya-tokenizer-multilingual.json` | Aus laya über mmBERT. Für Gemma-Bestandteile gelten die [Gemma-Nutzungsbedingungen](LICENSES/Gemma/terms.md) einschließlich der [Nutzungsbeschränkungen](LICENSES/Gemma/prohibited-use.md). |
+
+[NOTICE](NOTICE) dokumentiert die Änderungen bei der Konvertierung. Die [Lizenzübersicht](LICENSES/README.md)
+verlinkt alle Texte, Quellen und Prüfsummen der Tokenizer. Bei der Weitergabe bitte die zugehörigen
+Hinweise und Bedingungen mitliefern, auch bei der Einbindung in eigene Apps.
+
+Ab [models-v3](https://github.com/GodModeAI2025/JevCoreML/releases/tag/models-v3) enthält jedes ZIP den
+Ordner `JevCoreML-Licenses/`. Die Modell- und Tokenizerdateien stimmen mit denen aus
+`models-v1` und `models-v2` überein. Wer die alten ZIPs bereits hat, kann die Hinweise aus
+diesem Repository ergänzen.
