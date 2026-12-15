@@ -1,7 +1,7 @@
 JevCoreML
 Copyright 2026 Mark Zimmermann
 
-Dieses Projekt steht unter der Apache License 2.0, siehe LICENSE.
+Für den eigenen Code gilt die MIT-Lizenz, siehe LICENSE.
 
 Die Core-ML-Modelle in den Releases sind Umwandlungen fremder Gewichte. Sie werden unter den
 Lizenzen der Originale weitergegeben.

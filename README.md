@@ -242,7 +242,7 @@ fertige Pakete für ein Release.
 
 ## Lizenz
 
-Apache License 2.0, siehe [LICENSE](LICENSE). Die Modelle sind Umwandlungen der Gewichte von
+Privates Forschungs- und Schulungsprojekt. Für den eigenen Code gilt die [MIT-Lizenz](LICENSE). Die Modelle sind Umwandlungen der Gewichte von
 kev-0.6b (Jared Palmer, Apache 2.0, auf Qwen3-0.6B-Base) und laya (ConvAI Innovations,
 Apache 2.0, auf ModernBERT und mmBERT) und stehen unter deren Lizenzen. Herkunft und Änderungen
 im Einzelnen: [NOTICE](NOTICE).

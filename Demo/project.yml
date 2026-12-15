@@ -26,7 +26,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Jev Demo"
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.developer-tools"
-        INFOPLIST_KEY_NSHumanReadableCopyright: "Apache 2.0"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "Copyright © 2026 Mark Zimmermann · MIT"
         # Die Demo liest Modelle aus einem frei gewählten Ordner. Eine App im Store bräuchte
         # die Sandbox und legt die Modelle ins Bundle, siehe LayaRouted.bundled().
         ENABLE_APP_SANDBOX: NO
